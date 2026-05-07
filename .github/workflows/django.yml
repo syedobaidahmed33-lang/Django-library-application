@@ -1,0 +1,25 @@
+# .github/workflows/django.yml
+# This workflow runs automatically every time code is pushed to the repository.
+# It sets up Python, installs Django, and runs the full Django test suite.
+
+name: Django Tests
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python manage.py test

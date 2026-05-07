@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Add Book</title></head>
+<body>
+  <h1>Add a New Book</h1>
+  <form method="post">
+    {% csrf_token %}
+    <label>Title: <input type="text" name="title"></label><br>
+    <label>Author:
+      <select name="author_id">
+        {% for author in authors %}
+          <option value="{{ author.id }}">{{ author.name }}</option>
+        {% endfor %}
+      </select>
+    </label><br>
+    <label>Year Published: <input type="number" name="year_published"></label><br>
+    <button type="submit">Add Book</button>
+  </form>
+  <a href="{% url 'book_list' %}">Cancel</a>
+</body>
+</html>

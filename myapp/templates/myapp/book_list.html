@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>Library</title></head>
+<body>
+  <h1>Book List</h1>
+  <ul>
+    {% for book in books %}
+      <li>{{ book.title }} by {{ book.author.name }} ({{ book.year_published }})</li>
+    {% empty %}
+      <li>No books available.</li>
+    {% endfor %}
+  </ul>
+  <a href="{% url 'add_book' %}">Add a Book</a>
+</body>
+</html>
